@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Dialog } from "@/components/shared/dialog";
+import { getCountryList as useCountryList } from "@/hooks/get-country-list";
+import { getSearchCars as useSearchCars } from "@/hooks/get-search-cars";
 import { bookingInstant } from "@/lib/booking-time";
 import {
   getCountry,
@@ -14,7 +16,6 @@ import {
 import { RentalLayout } from "./layout/rental-layout";
 import { SearchForm } from "./search-form";
 import { SearchResults } from "./search-results";
-import { useRentalCountries, useRentalInventory } from "./use-rental-inventory";
 
 function readSearch(params: URLSearchParams, countries: Country[]) {
   const countryCode = params.get("country") || "";
@@ -83,7 +84,7 @@ function buildInventoryQuery({
 
 export default function SearchRental() {
   const searchKey = useSearchParams().toString();
-  const { countries, error: countryError } = useRentalCountries();
+  const { countries, error: countryError } = useCountryList();
   const { criteria, query, validationError } = useMemo(() => {
     const search = readSearch(new URLSearchParams(searchKey), countries ?? []);
     try {
@@ -100,7 +101,7 @@ export default function SearchRental() {
       };
     }
   }, [countries, searchKey]);
-  const { cars, loading, error, refresh } = useRentalInventory(searchKey, query);
+  const { cars, loading, error, refresh } = useSearchCars(searchKey, query);
   const [editing, setEditing] = useState<SearchCriteria | null>(null);
   const countryList = countries ?? [];
 

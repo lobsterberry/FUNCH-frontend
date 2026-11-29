@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type {
-  CarsCatalogData,
-  CarUnit,
-  InventoryMutation,
-  VehicleStatus,
+import {
+  inventoryStatusLabels,
+  type CarsCatalogData,
+  type CarUnit,
+  type InventoryMutation,
+  type VehicleStatus,
 } from "@/lib/cars";
-import { inventoryStatusLabels } from "@/lib/cars-view";
 import { money } from "@/lib/rental";
 import { Dialog } from "@/components/shared/dialog";
 import { AutocompleteSelect } from "../autocomplete-select";

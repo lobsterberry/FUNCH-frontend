@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyCarsFilters, carsResults, modelBranches, transferOffers, carsCsv } from '../src/lib/cars-view.ts';
+import { emptyCarsFilters, carsResults, modelBranches, transferOffers, carsCsv } from '../src/lib/cars.ts';
 
 const model = { id: 'model', brand: 'Toyota', model: 'Harrier', categories: ['SUV'] };
 const emptyModel = { ...model, id: 'empty', model: 'Empty' };

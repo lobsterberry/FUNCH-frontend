@@ -10,23 +10,21 @@ import {
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Country } from "@/lib/rental";
 import { ApiError } from "@/lib/account";
-import { adminRequest } from "@/lib/cars-management";
-import type {
-  CarsCatalogData,
-  CarModel,
-  CarOffer,
-  CarUnit,
-  InventoryInput,
-  InventoryMutation,
-  VehicleStatus,
-} from "@/lib/cars";
 import {
-  emptyCarsFilters,
+  adminRequest,
   carsCsv,
   carsResults,
+  emptyCarsFilters,
   inventoryStatusLabels,
+  type CarsCatalogData,
+  type CarModel,
+  type CarOffer,
+  type CarUnit,
   type CarsFilters as Filters,
-} from "@/lib/cars-view";
+  type InventoryInput,
+  type InventoryMutation,
+  type VehicleStatus,
+} from "@/lib/cars";
 import { CarForm } from "./car-form";
 import { CarSchedule } from "./car-schedule";
 import { ModelForm } from "./model-form";

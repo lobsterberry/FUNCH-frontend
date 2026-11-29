@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { adminRequest, type AdminCar } from "@/lib/cars-management";
+import { adminRequest, type AdminCar } from "@/lib/cars";
 import type { LocationItem } from "@/lib/rental";
 import { Dialog } from "@/components/shared/dialog";
 

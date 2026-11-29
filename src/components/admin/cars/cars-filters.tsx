@@ -2,11 +2,11 @@
 
 import type { KeyboardEvent } from "react";
 import type { Country } from "@/lib/rental";
-import { carCategories } from "@/lib/cars-management";
 import {
+  carCategories,
   inventoryStatusLabels,
   type CarsFilters as Filters,
-} from "@/lib/cars-view";
+} from "@/lib/cars";
 import { AdminIcon } from "../layout/admin-icon";
 import { AutocompleteSelect } from "../autocomplete-select";
 

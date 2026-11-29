@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import { carCategories, featureOptions } from "@/lib/cars-management";
-import type { CarModel } from "@/lib/cars";
+import { carCategories, featureOptions, type CarModel } from "@/lib/cars";
 import { Dialog } from "@/components/shared/dialog";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {

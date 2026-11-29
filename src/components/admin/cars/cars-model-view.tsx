@@ -2,8 +2,7 @@
 
 import type { Country } from "@/lib/rental";
 import { money } from "@/lib/rental";
-import type { CarModel, CarOffer, CarUnit } from "@/lib/cars";
-import { modelBranches } from "@/lib/cars-view";
+import { modelBranches, type CarModel, type CarOffer, type CarUnit } from "@/lib/cars";
 import { CarsUnitTable, type UnitActions } from "./cars-unit-table";
 import { AdminIcon } from "../layout/admin-icon";
 
