@@ -305,10 +305,11 @@ export function CarForm({
             ยกเลิก
           </button>
           <button
+            type="submit"
             disabled={busy || !offer}
             className="btn-primary px-5 py-2 text-xs"
           >
-            {busy ? "กำลังบันทึก…" : car ? "บันทึกการแก้ไข" : "บันทึกรถเข้าฝูง"}
+            {busy ? "กำลังบันทึก…" : car ? "บันทึกการแก้ไข" : "บันทึกรถเข้าสาขา"}
           </button>
         </div>
       </form>
