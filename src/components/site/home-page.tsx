@@ -1,17 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getCountryList as useCountryList } from "@/hooks/get-country-list";
+import { getSearchCars as useSearchCars } from "@/hooks/get-search-cars";
 import {
+  emptySearchCriteria,
   getCountry,
   type Car,
   type Country,
   type SearchCriteria,
 } from "@/lib/rental";
 import { CarCard } from "./car-card";
+import { RentalLayout } from "./layout/rental-layout";
 import { SearchForm } from "./search-form";
 
-export function HomeContent({
+export default function HomeRental() {
+  const { countries, error: countryError } = useCountryList();
+  const { cars, loading, error, refresh } = useSearchCars(
+    "",
+    countries === null ? null : "",
+  );
+  const countryList = countries ?? [];
+
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <RentalLayout
+      page="home"
+      countries={countryList}
+      criteria={emptySearchCriteria}
+      loading={loading}
+      error={countryError || error}
+      onBookingClose={refresh}
+    >
+      {({ onDetails, onBook }) => (
+        <HomeContent
+          countries={countryList}
+          cars={cars}
+          criteria={emptySearchCriteria}
+          onDetails={onDetails}
+          onBook={onBook}
+        />
+      )}
+    </RentalLayout>
+  );
+}
+
+function HomeContent({
   countries = [],
   cars = [],
   criteria,

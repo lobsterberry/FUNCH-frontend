@@ -1,7 +1,6 @@
 "use client";
 
-import type { InventoryStatus, CarUnit } from "@/lib/cars";
-import { inventoryStatusLabels } from "@/lib/cars-view";
+import { inventoryStatusLabels, type InventoryStatus, type CarUnit } from "@/lib/cars";
 import { money } from "@/lib/rental";
 
 export type UnitActions = {

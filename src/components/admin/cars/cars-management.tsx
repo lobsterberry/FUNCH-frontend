@@ -10,23 +10,21 @@ import {
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Country } from "@/lib/rental";
 import { ApiError } from "@/lib/account";
-import { adminRequest } from "@/lib/cars-management";
-import type {
-  CarsCatalogData,
-  CarModel,
-  CarOffer,
-  CarUnit,
-  InventoryInput,
-  InventoryMutation,
-  VehicleStatus,
-} from "@/lib/cars";
 import {
-  emptyCarsFilters,
+  adminRequest,
   carsCsv,
   carsResults,
+  emptyCarsFilters,
   inventoryStatusLabels,
+  type CarsCatalogData,
+  type CarModel,
+  type CarOffer,
+  type CarUnit,
   type CarsFilters as Filters,
-} from "@/lib/cars-view";
+  type InventoryInput,
+  type InventoryMutation,
+  type VehicleStatus,
+} from "@/lib/cars";
 import { CarForm } from "./car-form";
 import { CarSchedule } from "./car-schedule";
 import { ModelForm } from "./model-form";
@@ -308,8 +306,8 @@ export function CarsManagement() {
       item
         ? `/api/cars/${encodeURIComponent(item.id)}`
         : "licensePlates" in body
-          ? "/api/cars/bulk"
-          : "/api/cars",
+          ? "/api/cars/add-bulk"
+          : "/api/cars/add",
       item ? "PATCH" : "POST",
       body,
     );
@@ -365,22 +363,22 @@ export function CarsManagement() {
             <AdminIcon name="transfer" className="h-4 w-4 text-indigo-600" />
             ย้ายรถข้ามสาขา
           </button>
-          <button
+          {/* <button
             disabled={disabled || !data.offers.length}
             onClick={() => setModal({ kind: "car", item: null })}
             className="flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 font-medium text-blue-700 hover:bg-blue-100"
           >
             <AdminIcon name="plus" className="h-4 w-4" />
             เพิ่มรถลงสาขา
-          </button>
-          <button
+          </button> */}
+          {/* <button
             disabled={disabled || !data.models.length}
             onClick={() => setModal({ kind: "offer", item: null })}
             className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 font-medium text-emerald-800 hover:bg-emerald-100"
           >
             <AdminIcon name="settings" className="h-4 w-4" />
-            ตั้งค่าราคาเช่ารถ
-          </button>
+            เปิดรุ่นรถในสาขา
+          </button> */}
           <button
             disabled={disabled}
             onClick={() => setModal({ kind: "model", item: null })}

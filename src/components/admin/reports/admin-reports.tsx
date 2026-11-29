@@ -982,7 +982,7 @@ export function AdminReports({ today }: { today: string }) {
                     >
                       <td className="px-5 py-4">
                         <p className="font-medium text-blue-700">
-                          {booking.bookingNumber}
+                          {booking.bookingNumber.toUpperCase()}
                         </p>
                         <p className="mt-1 text-[10px] text-slate-400">
                           {dateTimeLabel(booking.createdAt)} (ไทย)

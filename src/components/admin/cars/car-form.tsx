@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type {
-  CarsCatalogData,
-  CarUnit,
-  InventoryMutation,
-  VehicleStatus,
+import {
+  inventoryStatusLabels,
+  type CarsCatalogData,
+  type CarUnit,
+  type InventoryMutation,
+  type VehicleStatus,
 } from "@/lib/cars";
-import { inventoryStatusLabels } from "@/lib/cars-view";
 import { money } from "@/lib/rental";
 import { Dialog } from "@/components/shared/dialog";
 import { AutocompleteSelect } from "../autocomplete-select";
@@ -305,10 +305,11 @@ export function CarForm({
             ยกเลิก
           </button>
           <button
+            type="submit"
             disabled={busy || !offer}
             className="btn-primary px-5 py-2 text-xs"
           >
-            {busy ? "กำลังบันทึก…" : car ? "บันทึกการแก้ไข" : "บันทึกรถเข้าฝูง"}
+            {busy ? "กำลังบันทึก…" : car ? "บันทึกการแก้ไข" : "บันทึกรถเข้าสาขา"}
           </button>
         </div>
       </form>
