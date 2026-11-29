@@ -45,10 +45,24 @@ export function SearchForm({
     criteria.dropoffLocationId,
     criteria.return_location,
   );
+  const todayAtPickup = () =>
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: pickup?.timeZone || "Asia/Bangkok",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+  const setPickupDateMinimum = (input: HTMLInputElement | null) => {
+    if (input) input.min = todayAtPickup();
+  };
   const update = (key: keyof SearchCriteria, value: string) =>
     setCriteria((current) => ({ ...current, [key]: value }));
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (criteria.pickup_date && criteria.pickup_date < todayAtPickup()) {
+      setError("กรุณาเลือกวันที่รับรถตั้งแต่วันนี้เป็นต้นไป");
+      return;
+    }
     if (!duration) {
       setError("กรุณาเลือกวันและเวลาคืนรถให้หลังจากวันและเวลารับรถ");
       return;
@@ -202,6 +216,8 @@ export function SearchForm({
                 aria-label="วันที่รับรถ"
                 type="date"
                 required
+                ref={setPickupDateMinimum}
+                onFocus={(event) => setPickupDateMinimum(event.currentTarget)}
                 value={criteria.pickup_date}
                 onChange={(event) => update("pickup_date", event.target.value)}
                 className="form-input"

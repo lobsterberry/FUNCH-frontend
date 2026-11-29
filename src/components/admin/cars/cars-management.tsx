@@ -306,8 +306,8 @@ export function CarsManagement() {
       item
         ? `/api/cars/${encodeURIComponent(item.id)}`
         : "licensePlates" in body
-          ? "/api/cars/bulk"
-          : "/api/cars",
+          ? "/api/cars/add-bulk"
+          : "/api/cars/add",
       item ? "PATCH" : "POST",
       body,
     );

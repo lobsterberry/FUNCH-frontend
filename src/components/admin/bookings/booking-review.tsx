@@ -150,7 +150,7 @@ export function BookingReview({
               <Detail label="ชื่อผู้ขับขี่">
                 {booking.driverName || "ไม่ระบุ"}
               </Detail>
-              <Detail label="เลขใบขับขี่สากล">
+              <Detail label="เลขใบขับขี่">
                 {booking.internationalDrivingPermit || "ไม่ระบุ"}
               </Detail>
               <div className="col-span-2">
